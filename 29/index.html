@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — Building Tomorrow. Creating Possibilities.</title>
+  <meta name="description" content="NEXORA enterprise business platform: digital engineering, creative branding, growth marketing, business consulting, and technology solutions." />
+  <meta property="og:title" content="NEXORA — Building Tomorrow. Creating Possibilities." />
+  <meta property="og:description" content="Enterprise business platform combining dark corporate precision, luxury editorial craft, agency creativity, and modern technology." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nx: {
+              bg: 'var(--bg-primary)',
+              surface: 'var(--bg-secondary)',
+              card: 'var(--bg-card)',
+              accent: '#4F7CFF',
+              teal: '#19C5B5',
+              text: 'var(--text-main)',
+              muted: 'var(--text-muted)',
+              border: 'var(--border-color)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-luxury: #FAF6EE;
+      --text-main: #0B1220;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --accent-gold: #D4AF37;
+      --accent-violet: #7C3AED;
+      --nav-glass: rgba(248, 250, 252, 0.9);
+      --hero-glow: radial-gradient(circle at 80% 20%, rgba(79, 124, 255, 0.14), transparent 55%),
+                   radial-gradient(circle at 15% 80%, rgba(124, 58, 237, 0.11), transparent 50%);
+    }
+
+    html.dark {
+      --bg-primary: #0B1220;
+      --bg-secondary: #111C2E;
+      --bg-card: #111C2E;
+      --bg-luxury: #141B2D;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #263449;
+      --accent-gold: #E5C158;
+      --accent-violet: #8B5CF6;
+      --nav-glass: rgba(11, 18, 32, 0.88);
+      --hero-glow: radial-gradient(circle at 82% 18%, rgba(79, 124, 255, 0.2), transparent 55%),
+                   radial-gradient(circle at 12% 82%, rgba(139, 92, 246, 0.15), transparent 50%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .nx-navbar {
+      background: var(--nav-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nx-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .nx-card:hover {
+      border-color: #4F7CFF;
+      box-shadow: 0 20px 40px -15px rgba(11, 18, 32, 0.35), 0 0 0 1px rgba(79, 124, 255, 0.2);
+    }
+
+    .hero-backdrop {
+      background-image: var(--hero-glow);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(115deg, #4F7CFF 0%, #8B5CF6 52%, #19C5B5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .luxury-surface {
+      background-color: var(--bg-luxury);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .app-view {
+      display: none;
+    }
+    .app-view.active {
+      display: block;
+      animation: viewFadeIn 0.3s ease forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-view.active {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4F7CFF;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       STICKY RESPONSIVE HEADER NAVIGATION WITH MEGA MENU & CONTROLS
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 nx-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+
+      <!-- Custom NEXORA Logo -->
+      <a href="#home" data-route="home" class="route-link flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F7CFF] via-[#8B5CF6] to-[#19C5B5] p-[1.5px] shadow-lg shadow-[#4F7CFF]/20">
+          <div class="w-full h-full rounded-[10.5px] bg-[#0B1220] flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18V6L12 14L20 6V18" stroke="#4F7CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 18L12 10L20 18" stroke="#E5C158" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-wider block leading-none">NEXORA</span>
+          <span class="font-mono text-[9px] tracking-[0.2em] text-[#E5C158] uppercase block mt-0.5">ENTERPRISE OS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation with Mega Menu & Page Directory -->
+      <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 relative">
+        <button type="button" data-route="home" data-i18n="nav_home" class="nav-item active px-3 py-2 rounded-xl text-xs font-semibold text-[#4F7CFF] bg-[#4F7CFF]/10 transition-colors">Home</button>
+        <button type="button" id="mega-menu-toggle" class="px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text flex items-center gap-1 transition-colors">
+          <span data-i18n="nav_platform">Platform (28 Pages)</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        </button>
+        <button type="button" data-route="services" data-i18n="nav_services" class="nav-item px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text transition-colors">Services</button>
+        <button type="button" data-route="portfolio" data-i18n="nav_portfolio" class="nav-item px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text transition-colors">Portfolio</button>
+        <button type="button" data-route="pricing" data-i18n="nav_pricing" class="nav-item px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text transition-colors">Pricing</button>
+        <button type="button" data-route="blog" data-i18n="nav_blog" class="nav-item px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text transition-colors">Blog</button>
+        <button type="button" data-route="contact" data-i18n="nav_contact" class="nav-item px-3 py-2 rounded-xl text-xs font-medium text-nx-muted hover:text-nx-text transition-colors">Contact</button>
+      </nav>
+
+      <!-- Header Right Controls: Search, Lang, Currency, Theme, Auth, CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="open-global-search-btn" aria-label="Global Search" title="Global Search across Services, Portfolio & Blog" class="p-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#4F7CFF] transition-colors">
+          <i data-lucide="search" class="w-4 h-4 text-[#4F7CFF]"></i>
+        </button>
+
+        <select id="lang-switcher" aria-label="Language Switcher" class="px-2 py-1.5 rounded-xl border border-nx-border bg-nx-surface font-mono text-[11px] font-semibold focus:border-[#4F7CFF] focus:outline-none">
+          <option value="EN">EN</option>
+          <option value="UZ">UZ</option>
+          <option value="RU">RU</option>
+        </select>
+
+        <select id="currency-switcher" aria-label="Currency Switcher" class="hidden sm:block px-2 py-1.5 rounded-xl border border-nx-border bg-nx-surface font-mono text-[11px] font-semibold focus:border-[#4F7CFF] focus:outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="UZS">UZS (so'm)</option>
+        </select>
+
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle Light or Dark Theme" title="Switch Theme" class="p-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#4F7CFF] transition-colors">
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-[#19C5B5]"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-[#4F7CFF] hidden"></i>
+        </button>
+
+        <button type="button" data-route="login" id="header-account-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#4F7CFF] text-xs font-semibold transition-colors">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#4F7CFF]"></i>
+          <span id="header-account-label">Login</span>
+        </button>
+
+        <button type="button" data-route="admin" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-nx-border bg-nx-surface hover:border-[#E5C158] text-xs font-mono text-nx-muted hover:text-nx-text transition-colors" title="Admin Dashboard">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#E5C158]"></i>
+          <span>Admin</span>
+        </button>
+
+        <button type="button" data-route="booking" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#4F7CFF] to-[#7C3AED] hover:opacity-95 text-white text-xs font-semibold shadow-lg shadow-[#4F7CFF]/25 transition-all">
+          Start Project
+        </button>
+
+        <button type="button" id="mobile-nav-btn" aria-label="Open Mobile Menu" class="xl:hidden p-2 rounded-xl border border-nx-border bg-nx-surface">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Mega Menu Panel (All 28 Views Directory) -->
+    <div id="mega-menu-panel" class="hidden border-t border-nx-border bg-nx-surface/95 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#4F7CFF] mb-2.5">Company & Vision</div>
+          <div class="space-y-1.5">
+            <button type="button" data-route="home" class="block w-full text-left py-1 hover:text-[#4F7CFF]">01. Home</button>
+            <button type="button" data-route="about" class="block w-full text-left py-1 hover:text-[#4F7CFF]">02. About Us</button>
+            <button type="button" data-route="company" class="block w-full text-left py-1 hover:text-[#4F7CFF]">03. Our Company</button>
+            <button type="button" data-route="team" class="block w-full text-left py-1 hover:text-[#4F7CFF]">04. Our Team</button>
+            <button type="button" data-route="careers" class="block w-full text-left py-1 hover:text-[#4F7CFF]">19. Careers</button>
+            <button type="button" data-route="privacy" class="block w-full text-left py-1 hover:text-[#4F7CFF]">27. Privacy Policy</button>
+            <button type="button" data-route="terms" class="block w-full text-left py-1 hover:text-[#4F7CFF]">28. Terms & Conditions</button>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#8B5CF6] mb-2.5">Services & Solutions</div>
+          <div class="space-y-1.5">
+            <button type="button" data-route="services" class="block w-full text-left py-1 hover:text-[#8B5CF6]">05. Our Services</button>
+            <button type="button" data-route="service-detail" class="block w-full text-left py-1 hover:text-[#8B5CF6]">06. Individual Service Details</button>
+            <button type="button" data-route="solutions" class="block w-full text-left py-1 hover:text-[#8B5CF6]">07. Solutions</button>
+            <button type="button" data-route="industries" class="block w-full text-left py-1 hover:text-[#8B5CF6]">08. Industries</button>
+            <button type="button" data-route="portfolio" class="block w-full text-left py-1 hover:text-[#8B5CF6]">09. Portfolio</button>
+            <button type="button" data-route="case-studies" class="block w-full text-left py-1 hover:text-[#8B5CF6]">10. Case Studies</button>
+            <button type="button" data-route="faq" class="block w-full text-left py-1 hover:text-[#8B5CF6]">16. FAQ</button>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#19C5B5] mb-2.5">Commercial & Insights</div>
+          <div class="space-y-1.5">
+            <button type="button" data-route="pricing" class="block w-full text-left py-1 hover:text-[#19C5B5]">11. Pricing</button>
+            <button type="button" data-route="packages" class="block w-full text-left py-1 hover:text-[#19C5B5]">12. Packages</button>
+            <button type="button" data-route="booking" class="block w-full text-left py-1 hover:text-[#19C5B5]">13. Booking & Orders</button>
+            <button type="button" data-route="consultation" class="block w-full text-left py-1 hover:text-[#19C5B5]">14. Consultation</button>
+            <button type="button" data-route="contact" class="block w-full text-left py-1 hover:text-[#19C5B5]">15. Contact</button>
+            <button type="button" data-route="blog" class="block w-full text-left py-1 hover:text-[#19C5B5]">17. Blog</button>
+            <button type="button" data-route="blog-detail" class="block w-full text-left py-1 hover:text-[#19C5B5]">18. Blog Details</button>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#E5C158] mb-2.5">Portals & Admin</div>
+          <div class="space-y-1.5">
+            <button type="button" data-route="login" class="block w-full text-left py-1 hover:text-[#E5C158]">20. Login</button>
+            <button type="button" data-route="register" class="block w-full text-left py-1 hover:text-[#E5C158]">21. Register</button>
+            <button type="button" data-route="customer-dashboard" class="block w-full text-left py-1 hover:text-[#E5C158]">22. Customer Dashboard</button>
+            <button type="button" data-route="my-orders" class="block w-full text-left py-1 hover:text-[#E5C158]">23. My Orders</button>
+            <button type="button" data-route="my-bookings" class="block w-full text-left py-1 hover:text-[#E5C158]">24. My Bookings</button>
+            <button type="button" data-route="profile" class="block w-full text-left py-1 hover:text-[#E5C158]">25. User Profile</button>
+            <button type="button" data-route="admin" class="block w-full text-left py-1 font-semibold text-[#E5C158]">26. Admin Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-nav-panel" class="hidden xl:hidden border-t border-nx-border bg-nx-surface px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+        <button type="button" data-route="home" class="text-left px-3 py-2.5 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] font-semibold">Home</button>
+        <button type="button" data-route="about" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">About Us</button>
+        <button type="button" data-route="company" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Our Company</button>
+        <button type="button" data-route="team" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Our Team</button>
+        <button type="button" data-route="services" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Services</button>
+        <button type="button" data-route="solutions" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Solutions</button>
+        <button type="button" data-route="industries" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Industries</button>
+        <button type="button" data-route="portfolio" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Portfolio</button>
+        <button type="button" data-route="case-studies" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Case Studies</button>
+        <button type="button" data-route="pricing" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Pricing</button>
+        <button type="button" data-route="packages" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Packages</button>
+        <button type="button" data-route="booking" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Booking & Orders</button>
+        <button type="button" data-route="consultation" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Consultation</button>
+        <button type="button" data-route="contact" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Contact</button>
+        <button type="button" data-route="faq" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">FAQ</button>
+        <button type="button" data-route="blog" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Blog</button>
+        <button type="button" data-route="careers" class="text-left px-3 py-2.5 rounded-xl border border-nx-border">Careers</button>
+        <button type="button" data-route="login" class="text-left px-3 py-2.5 rounded-xl border border-nx-border text-[#4F7CFF] font-semibold">Login / Portal</button>
+        <button type="button" data-route="admin" class="text-left px-3 py-2.5 rounded-xl border border-nx-border text-[#E5C158] font-semibold">Admin Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION VIEWS (ALL 28 PAGES SUPPORTED)
+  ====================================================================== -->
+  <main>
+
+    <!-- ===================================================================
+         VIEW 1: HOME
+    ==================================================================== -->
+    <section id="view-home" class="app-view active">
+      <!-- Hero Section -->
+      <div class="hero-backdrop border-b border-nx-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E5C158]/40 bg-nx-surface text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#E5C158]"></span>
+                <span>NEXORA — Building Tomorrow. Creating Possibilities.</span>
+              </div>
+
+              <h1 id="hero-main-headline" data-i18n="hero_headline" class="gsap-hero font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] tracking-tight">
+                Transforming Ideas Into <span class="brand-gradient-text">Powerful Business Solutions.</span>
+              </h1>
+
+              <p data-i18n="hero_subtitle" class="gsap-hero text-base sm:text-lg text-nx-muted leading-relaxed max-w-2xl">
+                We combine creativity, technology, and strategy to help businesses grow and succeed.
+              </p>
+
+              <div class="gsap-hero flex flex-wrap items-center gap-3.5 pt-2">
+                <button type="button" data-route="services" class="px-6 py-3.5 rounded-xl bg-[#4F7CFF] hover:bg-[#3d6bf5] text-white font-semibold text-sm flex items-center gap-2 shadow-xl shadow-[#4F7CFF]/25 transition-all">
+                  <span data-i18n="cta_explore">Explore Services</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-route="booking" class="px-6 py-3.5 rounded-xl border border-[#E5C158]/50 bg-nx-surface hover:border-[#E5C158] font-semibold text-sm flex items-center gap-2 transition-all">
+                  <span data-i18n="cta_start">Start a Project</span>
+                  <i data-lucide="sparkles" class="w-4 h-4 text-[#E5C158]"></i>
+                </button>
+              </div>
+
+              <!-- Trust Indicators -->
+              <div class="gsap-hero pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-nx-muted">
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Multi-Disciplinary Teams</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Transparent Scope & Milestones</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#19C5B5]"></i> Enterprise & Growth Ready</span>
+              </div>
+            </div>
+
+            <!-- Editorial Corporate Photography -->
+            <div class="lg:col-span-5 gsap-hero">
+              <div class="relative rounded-3xl overflow-hidden border border-nx-border bg-nx-surface shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+                  alt="Modern glass corporate tower representing NEXORA enterprise business architecture"
+                  class="w-full aspect-[4/3] object-cover"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111C2E%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%234F7CFF%22 font-family=%22sans-serif%22 font-size=%2224%22 text-anchor=%22middle%22>NEXORA CORPORATE TOWER</text></svg>';"
+                />
+                <div class="p-4 sm:p-5 border-t border-nx-border bg-nx-surface flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-[10px] font-mono text-[#E5C158] uppercase">4 Visual Directions Unified</div>
+                    <div class="font-display font-bold text-sm mt-0.5">Corporate • Luxury • Agency • Tech</div>
+                  </div>
+                  <button type="button" data-route="solutions" class="px-3.5 py-2 rounded-lg bg-[#4F7CFF]/15 text-[#4F7CFF] text-xs font-semibold hover:bg-[#4F7CFF]/25 transition-colors">
+                    Solutions
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Statistics (Clearly Labeled as Demonstrations) -->
+          <div class="gsap-reveal mt-14 pt-10 border-t border-nx-border">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-nx-muted">Enterprise Snapshot</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono text-[10px] uppercase">
+                Demonstration Metrics (Sample Data)
+              </span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#4F7CFF]">180+</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Completed Projects (Demo)</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#19C5B5]">110+</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Happy Clients (Demo)</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#E5C158]">25+</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Specialized Services</div>
+              </div>
+              <div class="nx-card rounded-2xl p-5">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#8B5CF6]">28 Views</div>
+                <div class="text-xs sm:text-sm font-medium mt-1">Integrated Platform Pages</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury Corporate Editorial Band (Cream/White + Gold Accents) -->
+      <div class="luxury-surface border-b border-nx-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#D4AF37]">Luxury Corporate Standard</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl">Executive Precision Meets Creative Direction</h2>
+            <p class="text-sm sm:text-base text-nx-muted leading-relaxed">
+              Every engagement follows structured architectural milestones, clean design tokens, and measurable business outcomes across web platforms, brand identities, marketing systems, and automation.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+            <button type="button" data-route="about" class="px-5 py-3 rounded-xl bg-[#0B1220] text-white text-xs font-semibold">About Us</button>
+            <button type="button" data-route="company" class="px-5 py-3 rounded-xl border border-[#D4AF37] text-xs font-semibold">Our Company</button>
+            <button type="button" data-route="team" class="px-5 py-3 rounded-xl border border-nx-border bg-nx-surface text-xs font-semibold">Our Team</button>
+            <button type="button" data-route="case-studies" class="px-5 py-3 rounded-xl border border-nx-border bg-nx-surface text-xs font-semibold">Case Studies</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Services Preview -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">5 Core Practice Divisions</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Featured Business Services</h2>
+          </div>
+          <button type="button" data-route="services" class="inline-flex items-center gap-2 text-sm font-semibold text-[#4F7CFF] hover:underline">
+            Explore All 25+ Services <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="home-featured-services" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Featured Projects & Latest Insights -->
+      <div class="border-t border-nx-border bg-nx-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-[#8B5CF6]">Demonstration Portfolio</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Featured Case Studies</h2>
+              </div>
+              <button type="button" data-route="portfolio" class="text-xs font-semibold text-[#4F7CFF] hover:underline">Full Portfolio →</button>
+            </div>
+            <div id="home-featured-projects" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">Editorial Journal</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Latest From NEXORA Blog</h2>
+              </div>
+              <button type="button" data-route="blog" class="text-xs font-semibold text-[#4F7CFF] hover:underline">All Articles →</button>
+            </div>
+            <div id="home-featured-blog" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 2, 3, 4: ABOUT US / OUR COMPANY / OUR TEAM
+    ==================================================================== -->
+    <section id="view-about" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#E5C158]">02 / ABOUT US</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Building Tomorrow. Creating Possibilities.</h1>
+            <p class="text-sm sm:text-base text-nx-muted leading-relaxed">
+              NEXORA unites strategic consulting, high-craft brand and UI/UX design, modern web and mobile engineering, digital marketing, and technology automation to help organizations scale with confidence.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button type="button" data-route="company" class="px-4 py-2.5 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Our Company</button>
+              <button type="button" data-route="team" class="px-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-xs font-semibold">Our Team</button>
+              <button type="button" data-route="careers" class="px-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-xs font-semibold">Careers</button>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80" alt="NEXORA leadership team meeting in a contemporary glass boardroom" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-3xl border border-nx-border" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-company" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">03 / OUR COMPANY</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Governance, Values & Delivery Model</h1>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="nx-card rounded-3xl p-6">
+            <h2 class="font-display font-bold text-xl text-[#4F7CFF]">Mission & Vision</h2>
+            <p class="text-xs text-nx-muted mt-2 leading-relaxed">Deliver resilient digital products and strategic growth systems with measurable clarity and long-term partnership.</p>
+          </div>
+          <div class="luxury-surface rounded-3xl p-6">
+            <h2 class="font-display font-bold text-xl text-[#D4AF37]">Luxury & Craft Standard</h2>
+            <p class="text-xs text-nx-muted mt-2 leading-relaxed">Every interface balances typographic hierarchy, accessible contrast, responsive grids, and performance budgets.</p>
+          </div>
+          <div class="nx-card rounded-3xl p-6">
+            <h2 class="font-display font-bold text-xl text-[#19C5B5]">Technology Stack</h2>
+            <p class="text-xs text-nx-muted mt-2 leading-relaxed">HTML5, CSS3, ES6+, React/Next.js, GSAP, Chart.js, Node.js REST APIs, and PostgreSQL architecture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-team" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">04 / OUR TEAM</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Multidisciplinary Practice Groups</h1>
+          <p class="text-xs text-nx-muted mt-2">Organized into specialized pods across strategy, design, engineering, and growth.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="nx-card rounded-3xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" alt="Strategy and consulting specialists collaborating" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+            <div class="p-6">
+              <div class="font-mono text-[10px] text-[#4F7CFF] uppercase">Strategy & Consulting Pod</div>
+              <h3 class="font-display font-bold text-lg mt-1">Business & Digital Transformation</h3>
+              <p class="text-xs text-nx-muted mt-2">Roadmapping, process optimization, and commercial positioning.</p>
+            </div>
+          </div>
+          <div class="nx-card rounded-3xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=900&q=80" alt="Design specialists reviewing interface prototypes" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+            <div class="p-6">
+              <div class="font-mono text-[10px] text-[#E5C158] uppercase">Brand & UI/UX Pod</div>
+              <h3 class="font-display font-bold text-lg mt-1">Creative & Product Design</h3>
+              <p class="text-xs text-nx-muted mt-2">Design systems, brand identity, motion direction, and prototyping.</p>
+            </div>
+          </div>
+          <div class="nx-card rounded-3xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="Software engineers working on web and cloud systems" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+            <div class="p-6">
+              <div class="font-mono text-[10px] text-[#19C5B5] uppercase">Engineering & Growth Pod</div>
+              <h3 class="font-display font-bold text-lg mt-1">Full-Stack, AI & Marketing</h3>
+              <p class="text-xs text-nx-muted mt-2">Web/mobile apps, e-commerce, automation, SEO, and campaigns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 5, 6, 7, 8: SERVICES / INDIVIDUAL SERVICE DETAIL / SOLUTIONS / INDUSTRIES
+    ==================================================================== -->
+    <section id="view-services" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">05 / OUR SERVICES (25 CAPABILITIES)</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Comprehensive Business Services</h1>
+          </div>
+          <input id="nx-service-filter-input" type="text" placeholder="Search services..." class="w-full lg:w-72 px-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-xs focus:border-[#4F7CFF] focus:outline-none" />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="nx-service-cat-bar" class="flex flex-wrap gap-2 mb-8">
+          <button type="button" data-scat="ALL" class="scat-btn active px-3.5 py-2 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">All (25)</button>
+          <button type="button" data-scat="Digital" class="scat-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Digital Services</button>
+          <button type="button" data-scat="Creative" class="scat-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Creative Services</button>
+          <button type="button" data-scat="Marketing" class="scat-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Marketing Services</button>
+          <button type="button" data-scat="Business" class="scat-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Business Services</button>
+          <button type="button" data-scat="Technology" class="scat-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs font-medium">Technology Services</button>
+        </div>
+
+        <div id="nx-services-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- View 6: Individual Service Detail Page -->
+    <section id="view-service-detail" class="app-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+        <button type="button" data-route="services" class="inline-flex items-center gap-2 text-xs font-semibold text-[#4F7CFF] hover:underline">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Services
+        </button>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <img id="detail-svc-img" src="" alt="" class="w-full aspect-[4/3] object-cover rounded-3xl border border-nx-border shadow-xl" />
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="detail-svc-cat" class="px-3 py-1 rounded-full bg-[#4F7CFF]/15 text-[#4F7CFF] font-mono text-xs uppercase"></span>
+              <span id="detail-svc-delivery" class="px-3 py-1 rounded-full bg-[#19C5B5]/15 text-[#19C5B5] font-mono text-xs"></span>
+            </div>
+            <h1 id="detail-svc-title" class="font-display font-extrabold text-3xl sm:text-4xl"></h1>
+            <div id="detail-svc-price" class="font-display font-extrabold text-2xl text-[#E5C158]"></div>
+            <p id="detail-svc-desc" class="text-sm sm:text-base text-nx-muted leading-relaxed"></p>
+
+            <div>
+              <h2 class="font-display font-bold text-sm uppercase tracking-wider mb-2.5">Included Deliverables & Benefits</h2>
+              <ul id="detail-svc-benefits" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-nx-surface border border-nx-border text-xs">
+              <div class="font-semibold text-[#19C5B5] mb-1">Service FAQ</div>
+              <p id="detail-svc-faq" class="text-nx-muted"></p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" id="detail-svc-request-btn" class="px-6 py-3.5 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Request Service</button>
+              <button type="button" id="detail-svc-bookmark-btn" class="px-5 py-3.5 rounded-xl border border-nx-border bg-nx-surface font-semibold text-xs">Save Service</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 7: Solutions -->
+    <section id="view-solutions" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#8B5CF6]">07 / INTEGRATED SOLUTIONS</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">End-to-End Business Solutions</h1>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="nx-card rounded-3xl p-6 space-y-3">
+            <h2 class="font-display font-bold text-xl text-[#4F7CFF]">Digital Launchpad</h2>
+            <p class="text-xs text-nx-muted leading-relaxed">Brand identity, responsive web platform, technical SEO, and launch campaign for emerging companies.</p>
+            <button type="button" data-route="booking" class="text-xs font-semibold text-[#4F7CFF]">Configure Solution →</button>
+          </div>
+          <div class="luxury-surface rounded-3xl p-6 space-y-3">
+            <h2 class="font-display font-bold text-xl text-[#D4AF37]">Enterprise Transformation</h2>
+            <p class="text-xs text-nx-muted leading-relaxed">Custom web/mobile applications, workflow automation, AI integration, and dedicated consulting.</p>
+            <button type="button" data-route="consultation" class="text-xs font-semibold text-[#D4AF37]">Book Consultation →</button>
+          </div>
+          <div class="nx-card rounded-3xl p-6 space-y-3">
+            <h2 class="font-display font-bold text-xl text-[#19C5B5]">Commerce & Growth Engine</h2>
+            <p class="text-xs text-nx-muted leading-relaxed">High-conversion e-commerce engineering paired with performance marketing and analytics.</p>
+            <button type="button" data-route="pricing" class="text-xs font-semibold text-[#19C5B5]">View Packages →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 8: Industries -->
+    <section id="view-industries" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">08 / INDUSTRIES WE SERVE</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Sector Expertise</h1>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+          <div class="nx-card rounded-2xl p-5"><h3 class="font-display font-bold text-base">FinTech & Banking</h3><p class="text-nx-muted mt-1.5">Trust-focused portals, dashboards, and compliance-ready interfaces.</p></div>
+          <div class="nx-card rounded-2xl p-5"><h3 class="font-display font-bold text-base">Retail & E-commerce</h3><p class="text-nx-muted mt-1.5">Omnichannel storefronts, catalog systems, and conversion funnels.</p></div>
+          <div class="nx-card rounded-2xl p-5"><h3 class="font-display font-bold text-base">SaaS & Cloud Tech</h3><p class="text-nx-muted mt-1.5">Product marketing sites, interactive demos, and onboarding flows.</p></div>
+          <div class="nx-card rounded-2xl p-5"><h3 class="font-display font-bold text-base">Corporate & Advisory</h3><p class="text-nx-muted mt-1.5">Executive brand positioning, thought leadership, and lead systems.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 9, 10: PORTFOLIO & CASE STUDIES
+    ==================================================================== -->
+    <section id="view-portfolio" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">09 / PORTFOLIO</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-mono text-[10px]">DEMONSTRATION PROJECTS</span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Selected Portfolio</h1>
+          </div>
+          <input id="nx-portfolio-search" type="text" placeholder="Search portfolio..." class="w-full lg:w-64 px-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-xs" />
+        </div>
+
+        <div id="nx-portfolio-cat-bar" class="flex flex-wrap gap-2 mb-8">
+          <button type="button" data-pfilter="ALL" class="pfilter-btn active px-3.5 py-2 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">All</button>
+          <button type="button" data-pfilter="Websites" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">Websites</button>
+          <button type="button" data-pfilter="Branding" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">Branding</button>
+          <button type="button" data-pfilter="E-commerce" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">E-commerce</button>
+          <button type="button" data-pfilter="Applications" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">Applications</button>
+          <button type="button" data-pfilter="Marketing" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">Marketing</button>
+          <button type="button" data-pfilter="Technology" class="pfilter-btn px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface text-xs">Technology</button>
+        </div>
+
+        <div id="nx-portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="view-case-studies" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#E5C158]">10 / CASE STUDIES (DEMO)</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Architectural Case Studies</h1>
+        </div>
+        <div id="nx-case-studies-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 11, 12, 13, 14: PRICING / PACKAGES / BOOKING & ORDERS / CONSULTATION
+    ==================================================================== -->
+    <section id="view-pricing" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">11 / PRICING (CONFIGURABLE SAMPLE RATES)</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Transparent Package Tiers</h1>
+          <p class="text-xs text-nx-muted mt-2">Prices update live in your selected currency (USD / EUR / UZS) and can be customized in the Admin Dashboard.</p>
+        </div>
+        <div id="nx-pricing-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="view-packages" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#E5C158]">12 / PACKAGES COMPARISON</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Deliverables & Support Matrix</h1>
+        </div>
+        <div class="nx-card rounded-3xl p-6 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-nx-border font-mono text-[11px] uppercase text-[#4F7CFF]">
+                <th class="py-3 pr-4">Capability</th>
+                <th class="py-3 px-4">Basic</th>
+                <th class="py-3 px-4">Professional</th>
+                <th class="py-3 pl-4">Enterprise</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-nx-border">
+              <tr><td class="py-3 pr-4 font-semibold">Service Scope</td><td class="py-3 px-4">Essential deliverables</td><td class="py-3 px-4">Multi-module & custom UI</td><td class="py-3 pl-4">Full bespoke architecture</td></tr>
+              <tr><td class="py-3 pr-4 font-semibold">Support Level</td><td class="py-3 px-4">Standard support</td><td class="py-3 px-4">Priority response</td><td class="py-3 pl-4">Dedicated assistance & SLA</td></tr>
+              <tr><td class="py-3 pr-4 font-semibold">Strategy & Revisions</td><td class="py-3 px-4">1 review cycle</td><td class="py-3 px-4">3 review cycles + audit</td><td class="py-3 pl-4">Continuous iteration</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 13: Booking & Service Order System -->
+    <section id="view-booking" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">13 / SERVICE ORDER & APPOINTMENT BOOKING</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Order a Service or Book a Slot</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Service Order Form -->
+          <div class="lg:col-span-7 nx-card rounded-3xl p-6 sm:p-8">
+            <h2 class="font-display font-bold text-xl mb-4">Service Order Form</h2>
+            <form id="nx-order-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nx-order-svc" class="block text-xs font-semibold mb-1">Service *</label>
+                  <select id="nx-order-svc" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs"></select>
+                </div>
+                <div>
+                  <label for="nx-order-pkg" class="block text-xs font-semibold mb-1">Package *</label>
+                  <select id="nx-order-pkg" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs">
+                    <option value="Basic">Basic</option>
+                    <option value="Professional" selected>Professional</option>
+                    <option value="Enterprise">Enterprise</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="nx-order-name" class="block text-xs font-semibold mb-1">Full Name *</label>
+                  <input id="nx-order-name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+                </div>
+                <div>
+                  <label for="nx-order-email" class="block text-xs font-semibold mb-1">Email *</label>
+                  <input id="nx-order-email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+                </div>
+                <div>
+                  <label for="nx-order-phone" class="block text-xs font-semibold mb-1">Phone *</label>
+                  <input id="nx-order-phone" type="tel" required placeholder="+1 555 000 1111" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+                </div>
+              </div>
+              <div>
+                <label for="nx-order-brief" class="block text-xs font-semibold mb-1">Project Description & Requirements *</label>
+                <textarea id="nx-order-brief" rows="3" required placeholder="Describe your goals, deliverables, and preferred timeline..." class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs"></textarea>
+              </div>
+              <div>
+                <label for="nx-order-file" class="block text-xs font-semibold mb-1">Reference File (Optional)</label>
+                <input id="nx-order-file" type="file" class="w-full text-xs text-nx-muted" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#4F7CFF] text-white font-semibold text-xs sm:text-sm">Submit Service Order</button>
+            </form>
+
+            <div id="nx-order-confirm" class="hidden mt-4 p-4 rounded-2xl bg-[#19C5B5]/15 border border-[#19C5B5]/40 text-xs">
+              <div class="font-bold text-[#19C5B5]">Order Saved — Reference: <span id="nx-order-ref" class="font-mono"></span></div>
+              <p class="text-nx-muted mt-1">Status: <strong>Pending</strong>. Tracked in My Orders and Admin Dashboard.</p>
+            </div>
+          </div>
+
+          <!-- Appointment Booking Form -->
+          <div class="lg:col-span-5 nx-card rounded-3xl p-6 sm:p-8">
+            <h2 class="font-display font-bold text-xl mb-4">Book Consultation Slot</h2>
+            <form id="nx-booking-form" class="space-y-4" novalidate>
+              <div>
+                <label for="nx-book-svc" class="block text-xs font-semibold mb-1">Service Topic *</label>
+                <select id="nx-book-svc" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="nx-book-date" class="block text-xs font-semibold mb-1">Date *</label>
+                  <input id="nx-book-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+                </div>
+                <div>
+                  <label for="nx-book-time" class="block text-xs font-semibold mb-1">Time Slot *</label>
+                  <select id="nx-book-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs">
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="03:30 PM">03:30 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="nx-book-name" class="block text-xs font-semibold mb-1">Your Name *</label>
+                <input id="nx-book-name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+              </div>
+              <div>
+                <label for="nx-book-email" class="block text-xs font-semibold mb-1">Email *</label>
+                <input id="nx-book-email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold text-xs sm:text-sm">Confirm Booking</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-consultation" class="app-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#E5C158]">14 / EXECUTIVE CONSULTATION</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Discovery & Architecture Sessions</h1>
+        <p class="text-sm text-nx-muted max-w-2xl">Schedule a focused 30-minute consultation to review your digital goals, technical requirements, and recommended service roadmap.</p>
+        <button type="button" data-route="booking" class="px-6 py-3.5 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Open Booking Calendar →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 15, 16, 17, 18, 19: CONTACT / FAQ / BLOG / BLOG DETAILS / CAREERS
+    ==================================================================== -->
+    <section id="view-contact" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">15 / CONTACT DESK</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Contact NEXORA</h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <form id="nx-contact-form" class="lg:col-span-7 nx-card rounded-3xl p-6 sm:p-8 space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="nx-c-name" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+              <input id="nx-c-email" type="email" required placeholder="Your Email *" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+            </div>
+            <input id="nx-c-topic" type="text" required placeholder="Subject *" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs" />
+            <textarea id="nx-c-msg" rows="4" required placeholder="How can our team assist your business? *" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg text-xs"></textarea>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-xs">Send Message</button>
+          </form>
+
+          <div class="lg:col-span-5 nx-card rounded-3xl p-6 space-y-4 text-xs">
+            <h2 class="font-display font-bold text-lg">Configurable Contact Details</h2>
+            <p class="text-nx-muted">Email: <strong class="text-nx-text">hello@nexora.example</strong></p>
+            <p class="text-nx-muted">Phone: <strong class="text-nx-text">+1 (555) 234-8910</strong></p>
+            <p class="text-nx-muted">Office: <strong class="text-nx-text">Enterprise Business Hub (Configurable Address)</strong></p>
+            <p class="text-nx-muted">Hours: <strong class="text-nx-text">Mon–Fri, 09:00–18:00</strong></p>
+            <div class="flex gap-2 pt-2">
+              <a href="https://wa.me/15552348910" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-[#19C5B5]/15 text-[#19C5B5] font-semibold text-center">WhatsApp</a>
+              <a href="https://t.me/nexora_hq" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-[#4F7CFF]/15 text-[#4F7CFF] font-semibold text-center">Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-faq" class="app-view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#4F7CFF]">16 / FREQUENTLY ASKED QUESTIONS</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Answers & Process Clarity</h1>
+        <div id="nx-faq-accordion" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="view-blog" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#19C5B5]">17 / INSIGHTS & ARTICLES</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">NEXORA Editorial Blog</h1>
+          </div>
+          <input id="nx-blog-search" type="text" placeholder="Search articles..." class="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-nx-border bg-nx-surface text-xs" />
+        </div>
+        <div id="nx-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="view-blog-detail" class="app-view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+        <button type="button" data-route="blog" class="text-xs font-semibold text-[#4F7CFF] hover:underline">← Back to Blog</button>
+        <span id="detail-blog-cat" class="inline-block px-3 py-1 rounded-full bg-[#8B5CF6]/15 text-[#8B5CF6] font-mono text-xs"></span>
+        <h1 id="detail-blog-title" class="font-display font-extrabold text-3xl sm:text-4xl"></h1>
+        <div id="detail-blog-meta" class="font-mono text-xs text-nx-muted"></div>
+        <img id="detail-blog-img" src="" alt="" class="w-full aspect-[16/9] object-cover rounded-3xl border border-nx-border" />
+        <div id="detail-blog-body" class="text-sm sm:text-base text-nx-muted leading-relaxed space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="view-careers" class="app-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#E5C158]">19 / CAREERS</span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Join NEXORA</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+          <div class="nx-card rounded-2xl p-6"><h2 class="font-display font-bold text-base">Senior Frontend & Motion Engineer</h2><p class="text-nx-muted mt-1">Hybrid / Remote • ES6+, GSAP, Responsive UI Systems</p></div>
+          <div class="nx-card rounded-2xl p-6"><h2 class="font-display font-bold text-base">Brand & Product UI/UX Designer</h2><p class="text-nx-muted mt-1">Hybrid / Remote • Design Systems, Typography & Prototyping</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 20–26: LOGIN / REGISTER / CUSTOMER DASHBOARD / ORDERS / BOOKINGS / PROFILE / ADMIN
+    ==================================================================== -->
+    <section id="view-login" class="app-view">
+      <div class="max-w-md mx-auto px-4 py-16">
+        <div class="nx-card rounded-3xl p-7 space-y-4">
+          <span class="font-mono text-xs text-[#4F7CFF]">20 / CLIENT LOGIN</span>
+          <h1 class="font-display font-extrabold text-2xl">Sign In to NEXORA</h1>
+          <form id="nx-login-form" class="space-y-3.5 text-xs">
+            <input id="nx-login-email" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <input id="nx-login-pass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <div class="flex justify-between">
+              <button type="button" id="nx-demo-login-btn" class="text-[#19C5B5] hover:underline">Fill Demo Account</button>
+              <button type="button" data-route="register" class="text-[#4F7CFF] hover:underline">Create Account →</button>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Sign In</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-register" class="app-view">
+      <div class="max-w-md mx-auto px-4 py-16">
+        <div class="nx-card rounded-3xl p-7 space-y-4">
+          <span class="font-mono text-xs text-[#19C5B5]">21 / REGISTER</span>
+          <h1 class="font-display font-extrabold text-2xl">Create Client Account</h1>
+          <form id="nx-register-form" class="space-y-3.5 text-xs">
+            <input id="nx-reg-name" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <input id="nx-reg-email" type="email" required placeholder="Business Email" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <input id="nx-reg-pass" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold text-sm">Register</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-customer-dashboard" class="app-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs text-[#19C5B5]">22 / CUSTOMER DASHBOARD</span>
+            <h1 class="font-display font-extrabold text-3xl mt-0.5">Client Account Hub</h1>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" data-route="my-orders" class="px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface">23. My Orders</button>
+            <button type="button" data-route="my-bookings" class="px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface">24. My Bookings</button>
+            <button type="button" data-route="profile" class="px-3.5 py-2 rounded-xl border border-nx-border bg-nx-surface">25. User Profile</button>
+            <button type="button" id="nx-signout-btn" class="px-3.5 py-2 rounded-xl bg-red-500/15 text-red-400 font-semibold">Logout</button>
+          </div>
+        </div>
+        <div id="nx-cust-overview" class="nx-card rounded-3xl p-6 text-xs space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="view-my-orders" class="app-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <span class="font-mono text-xs text-[#4F7CFF]">23 / MY ORDERS</span>
+        <h1 class="font-display font-extrabold text-3xl">Order Status Tracker</h1>
+        <div id="nx-my-orders-list" class="space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <section id="view-my-bookings" class="app-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <span class="font-mono text-xs text-[#19C5B5]">24 / MY BOOKINGS</span>
+        <h1 class="font-display font-extrabold text-3xl">Consultation Schedule</h1>
+        <div id="nx-my-bookings-list" class="space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <section id="view-profile" class="app-view">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <span class="font-mono text-xs text-[#E5C158]">25 / USER PROFILE</span>
+        <h1 class="font-display font-extrabold text-3xl">Account Settings</h1>
+        <div id="nx-profile-card" class="nx-card rounded-3xl p-6 text-xs space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- View 26: Admin Dashboard (Role-Based + Full Management + Node.js/PostgreSQL Guide) -->
+    <section id="view-admin" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div id="nx-admin-login-box" class="max-w-md mx-auto nx-card rounded-3xl p-7 space-y-4">
+          <span class="font-mono text-xs text-[#E5C158]">26 / ADMIN DASHBOARD (PROTECTED)</span>
+          <h1 class="font-display font-extrabold text-2xl">Administrator Sign-In</h1>
+          <form id="nx-admin-auth-form" class="space-y-3.5 text-xs">
+            <input id="nx-adm-email" type="email" required placeholder="admin@nexora.example" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <input id="nx-adm-pass" type="password" required placeholder="Admin Key" class="w-full px-3.5 py-2.5 rounded-xl border border-nx-border bg-nx-bg" />
+            <button type="button" id="nx-adm-fill-btn" class="text-[#19C5B5] hover:underline">Fill Demo Admin Credentials</button>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-sm">Authorize Admin</button>
+          </form>
+        </div>
+
+        <div id="nx-admin-panel" class="hidden space-y-8">
+          <div class="nx-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-[#E5C158]">ROLE: ADMINISTRATOR</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl">NEXORA Admin Control Center</h1>
+            </div>
+            <button type="button" id="nx-adm-lock-btn" class="px-4 py-2 rounded-xl border border-nx-border bg-nx-bg text-xs font-semibold">Lock Admin</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Order Status Management -->
+            <div class="nx-card rounded-3xl p-6 space-y-3 text-xs">
+              <h2 class="font-display font-bold text-lg">Orders & Status Workflow</h2>
+              <div id="nx-adm-orders" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Add Service & Publish Blog -->
+            <div class="space-y-6">
+              <form id="nx-adm-add-svc" class="nx-card rounded-3xl p-6 space-y-3 text-xs">
+                <h2 class="font-display font-bold text-lg">Add Service</h2>
+                <input id="adm-svc-title" type="text" required placeholder="Service Title" class="w-full px-3 py-2 rounded-xl border border-nx-border bg-nx-bg" />
+                <select id="adm-svc-cat" class="w-full px-3 py-2 rounded-xl border border-nx-border bg-nx-bg">
+                  <option>Digital</option><option>Creative</option><option>Marketing</option><option>Business</option><option>Technology</option>
+                </select>
+                <input id="adm-svc-usd" type="number" required min="50" placeholder="Starting Price (USD)" class="w-full px-3 py-2 rounded-xl border border-nx-border bg-nx-bg" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#4F7CFF] text-white font-semibold">Add Service</button>
+              </form>
+
+              <form id="nx-adm-add-blog" class="nx-card rounded-3xl p-6 space-y-3 text-xs">
+                <h2 class="font-display font-bold text-lg">Publish Blog Article</h2>
+                <input id="adm-blog-title" type="text" required placeholder="Article Title" class="w-full px-3 py-2 rounded-xl border border-nx-border bg-nx-bg" />
+                <textarea id="adm-blog-body" rows="2" required placeholder="Article summary & insights..." class="w-full px-3 py-2 rounded-xl border border-nx-border bg-nx-bg"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold">Publish Post</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Node.js + PostgreSQL + Multi-File Folder Setup -->
+          <div class="nx-card rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg">Production Node.js + PostgreSQL & Folder Structure</h2>
+              <button type="button" id="copy-nx-stack-btn" class="px-3 py-1.5 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Copy Blueprint</button>
+            </div>
+            <pre id="nx-stack-blueprint" class="p-4 rounded-2xl bg-[#0B1220] text-[#F8FAFC] border border-[#263449] font-mono text-xs overflow-x-auto leading-relaxed">nexora-platform/
+├── pages/ & components/ & data/ & services/ & admin/
+├── css/ & js/ & assets/{images,icons}/
+└── backend/ (Node.js + Express + PostgreSQL)
+    ├── GET/POST /api/services, /api/orders, /api/bookings, /api/blog
+    └── JWT auth middleware + bcrypt password hashing + pg pool</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEWS 27, 28: PRIVACY POLICY & TERMS AND CONDITIONS
+    ==================================================================== -->
+    <section id="view-privacy" class="app-view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-4 text-xs text-nx-muted leading-relaxed">
+        <span class="font-mono text-[#4F7CFF]">27 / PRIVACY POLICY</span>
+        <h1 class="font-display font-extrabold text-3xl text-nx-text">Privacy Policy</h1>
+        <p>NEXORA processes submitted order, booking, and account records strictly for service delivery and platform functionality. In this standalone preview, session data is stored in browser localStorage unless connected to your PostgreSQL backend.</p>
+      </div>
+    </section>
+
+    <section id="view-terms" class="app-view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-4 text-xs text-nx-muted leading-relaxed">
+        <span class="font-mono text-[#E5C158]">28 / TERMS AND CONDITIONS</span>
+        <h1 class="font-display font-extrabold text-3xl text-nx-text">Terms and Conditions</h1>
+        <p>All sample figures, demonstration case studies, and configurable prices are provided for illustration until finalized in a formal service agreement.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Search Modal -->
+  <div id="global-search-modal" class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-start justify-center pt-20 p-4">
+    <div class="nx-card w-full max-w-xl rounded-3xl p-5 space-y-4">
+      <div class="flex items-center gap-2 border-b border-nx-border pb-3">
+        <i data-lucide="search" class="w-4 h-4 text-[#4F7CFF]"></i>
+        <input id="global-search-input" type="text" placeholder="Search services, case studies, or blog articles..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+        <button type="button" id="close-search-modal" class="p-1.5 rounded-lg hover:bg-nx-bg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="global-search-results" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Portfolio Case Study Modal -->
+  <div id="portfolio-detail-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nx-card w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-56 bg-[#0B1220]">
+        <img id="port-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="close-port-modal" class="absolute top-4 right-4 p-2 rounded-full bg-[#0B1220]/80 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <div class="flex items-center gap-2">
+          <span id="port-modal-industry" class="px-2.5 py-0.5 rounded-full bg-[#4F7CFF]/15 text-[#4F7CFF] font-mono text-xs"></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-mono text-[10px]">DEMONSTRATION CASE STUDY</span>
+        </div>
+        <h2 id="port-modal-title" class="font-display font-extrabold text-2xl"></h2>
+        <p id="port-modal-desc" class="text-sm text-nx-muted leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-nx-bg border border-nx-border text-xs space-y-2">
+          <div class="font-semibold">Scope & Services Provided</div>
+          <p id="port-modal-services" class="text-nx-muted"></p>
+          <div class="font-semibold pt-2">Architecture Notes</div>
+          <p id="port-modal-notes" class="text-nx-muted"></p>
+        </div>
+        <button type="button" id="port-modal-cta" class="w-full py-3 rounded-xl bg-[#19C5B5] text-[#0B1220] font-bold text-sm">Request a Similar Solution</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Policy Modal -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="nx-card w-full max-w-xl rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="legal-modal-title" class="font-display font-extrabold text-xl">Privacy Policy</h2>
+        <button type="button" id="close-legal-modal" class="p-2 rounded-lg hover:bg-nx-bg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="legal-modal-body" class="text-xs text-nx-muted leading-relaxed space-y-3 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * NEXORA — Ultimate Business Platform Controller
+     */
+    (function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. MULTILINGUAL DICTIONARY (EN / UZ / RU) & CURRENCY RATES
+      // ===================================================================
+      const I18N = {
+        EN: {
+          hero_headline: 'Transforming Ideas Into <span class="brand-gradient-text">Powerful Business Solutions.</span>',
+          hero_subtitle: 'We combine creativity, technology, and strategy to help businesses grow and succeed.',
+          cta_explore: 'Explore Services',
+          cta_start: 'Start a Project',
+        },
+        UZ: {
+          hero_headline: 'G‘oyalarni Kuchli <span class="brand-gradient-text">Biznes Yechimlarga Aylantiramiz.</span>',
+          hero_subtitle: 'Biznesingiz o‘sishi va muvaffaqiyati uchun ijodkorlik, texnologiya va strategiyani birlashtiramiz.',
+          cta_explore: 'Xizmatlarni Ko‘rish',
+          cta_start: 'Loyiha Boshlash',
+        },
+        RU: {
+          hero_headline: 'Превращаем Идеи В <span class="brand-gradient-text">Сильные Бизнес-Решения.</span>',
+          hero_subtitle: 'Мы объединяем креативность, технологии и стратегию для роста и успеха вашего бизнеса.',
+          cta_explore: 'Смотреть Услуги',
+          cta_start: 'Начать Проект',
+        },
+      };
+
+      const CURRENCY_CONFIG = {
+        USD: { symbol: '$', rate: 1, suffix: '' },
+        EUR: { symbol: '€', rate: 0.92, suffix: '' },
+        UZS: { symbol: '', rate: 12850, suffix: " so'm" },
+      };
+
+      let currentLang = 'EN';
+      let currentCurrency = 'USD';
+
+      function formatPrice(usdAmount) {
+        const cfg = CURRENCY_CONFIG[currentCurrency] || CURRENCY_CONFIG.USD;
+        const raw = Number(usdAmount) * cfg.rate;
+        const formatted = currentCurrency === 'UZS' ? Math.round(raw).toLocaleString('en-US') : Math.round(raw).toLocaleString('en-US');
+        return `${cfg.symbol}${formatted}${cfg.suffix}`;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : 'EN';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (I18N[currentLang][key]) {
+            el.innerHTML = I18N[currentLang][key];
+          }
+        });
+      }
+
+      // ===================================================================
+      // 2. 25+ SERVICES ACROSS 5 CATEGORIES, PORTFOLIO & BLOG DATA
+      // ===================================================================
+      const ALL_SERVICES_25 = [
+        // Digital (5)
+        { id: 's-web-dev', title: 'Website Development', cat: 'Digital', usd: 1200, delivery: '2–4 Weeks', img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80', desc: 'Responsive corporate websites and high-performance web architectures.', benefits: ['Responsive Grid', 'SEO Ready', 'Fast Load Times', 'Clean ES6+ Code'], faq: 'Includes staging deployment and source handover.' },
+        { id: 's-ui-ux', title: 'UI/UX Design', cat: 'Digital', usd: 850, delivery: '1–3 Weeks', img: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80', desc: 'Interface systems, wireframes, and interactive user journeys.', benefits: ['Interactive Prototypes', 'Design Tokens', 'UX Audits', 'Dev Specs'], faq: 'Delivered with reusable UI components.' },
+        { id: 's-ecom', title: 'E-commerce Development', cat: 'Digital', usd: 1800, delivery: '3–6 Weeks', img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', desc: 'Scalable storefronts with streamlined checkout and catalog flows.', benefits: ['Product Filtering', 'Checkout Flow', 'Mobile Cart', 'Order Management'], faq: 'Supports standard payment gateways.' },
+        { id: 's-webapp', title: 'Web Application Development', cat: 'Digital', usd: 2400, delivery: '4–8 Weeks', img: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80', desc: 'Interactive browser applications, portals, and data workflows.', benefits: ['Role Workflows', 'API Ready', 'Responsive UI', 'Modular Code'], faq: 'Scoped by milestones and sprint demos.' },
+        { id: 's-mobapp', title: 'Mobile Application Development', cat: 'Digital', usd: 2600, delivery: '4–8 Weeks', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80', desc: 'Cross-platform mobile experiences engineered for ergonomics and speed.', benefits: ['Touch Ergonomics', 'Push Ready', 'Offline Resilience', 'Clean UI'], faq: 'Designed for iOS and Android release pipelines.' },
+
+        // Creative (5)
+        { id: 's-brand', title: 'Branding', cat: 'Creative', usd: 950, delivery: '2–3 Weeks', img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80', desc: 'Comprehensive brand identity systems and executive positioning.', benefits: ['Brand Strategy', 'Visual System', 'Usage Guide', 'Asset Kit'], faq: 'Includes brand guidelines document.' },
+        { id: 's-logo', title: 'Logo Design', cat: 'Creative', usd: 500, delivery: '5–10 Days', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80', desc: 'Distinctive marks crafted for scalability from favicons to signage.', benefits: ['Vector Master Files', 'Monochrome & Color', 'Grid Precision', 'Usage Variants'], faq: 'Provided in scalable vector formats.' },
+        { id: 's-graphic', title: 'Graphic Design', cat: 'Creative', usd: 450, delivery: '3–7 Days', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80', desc: 'Pitch decks, brochures, editorial layouts, and campaign visuals.', benefits: ['Pitch Decks', 'Print & Digital', 'Consistent Type', 'Source Files'], faq: 'Tailored to your brand color palette.' },
+        { id: 's-motion', title: 'Motion Design', cat: 'Creative', usd: 900, delivery: '1–2 Weeks', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80', desc: 'Kinetic typography, UI micro-interactions, and motion choreography.', benefits: ['Easing Physics', 'UI Transitions', 'Launch Reels', '60fps Smooth'], faq: 'Optimized for web and presentation media.' },
+        { id: 's-cdir', title: 'Creative Direction', cat: 'Creative', usd: 1400, delivery: '2–4 Weeks', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80', desc: 'Artistic leadership across campaigns, launches, and visual identity.', benefits: ['Visual Direction', 'Art Supervision', 'Campaign Cohesion', 'Creative Reviews'], faq: 'Ideal for major product or brand launches.' },
+
+        // Marketing (5)
+        { id: 's-mktg', title: 'Digital Marketing', cat: 'Marketing', usd: 750, delivery: 'Monthly', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80', desc: 'Multi-channel growth strategy focused on qualified pipeline and ROI.', benefits: ['Funnel Mapping', 'Channel Mix', 'KPI Tracking', 'Monthly Reports'], faq: 'Ad spend remains directly under client control.' },
+        { id: 's-seo', title: 'SEO', cat: 'Marketing', usd: 600, delivery: '2–6 Weeks', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', desc: 'Technical SEO, structured metadata, site speed, and search architecture.', benefits: ['Technical Audit', 'On-Page SEO', 'Schema Setup', 'Search Indexing'], faq: 'Follows sustainable search engine guidelines.' },
+        { id: 's-smm', title: 'Social Media Management', cat: 'Marketing', usd: 550, delivery: 'Monthly', img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80', desc: 'Editorial calendars, social visuals, and audience engagement.', benefits: ['Content Calendar', 'Branded Posts', 'Copywriting', 'Engagement'], faq: 'Includes pre-schedule approval workflow.' },
+        { id: 's-ads', title: 'Advertising Campaigns', cat: 'Marketing', usd: 700, delivery: 'Campaign Cycle', img: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=900&q=80', desc: 'Structured paid search and social creatives with A/B testing.', benefits: ['Ad Creatives', 'Audience Segments', 'Landing Alignment', 'Performance Logs'], faq: 'Includes creative variants and reporting.' },
+        { id: 's-content', title: 'Content Creation', cat: 'Marketing', usd: 500, delivery: 'Weekly / Monthly', img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80', desc: 'Articles, whitepapers, case summaries, and brand copywriting.', benefits: ['Editorial Copy', 'Case Narratives', 'Clarity & Tone', 'SEO Formatting'], faq: 'Written for human clarity and authority.' },
+
+        // Business (5)
+        { id: 's-bcons', title: 'Business Consulting', cat: 'Business', usd: 800, delivery: '1–2 Weeks', img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80', desc: 'Operational diagnostics, digital roadmaps, and growth advisory.', benefits: ['Process Audit', 'Action Roadmap', 'Risk Review', 'Executive Brief'], faq: 'Tailored to your business stage and goals.' },
+        { id: 's-strat', title: 'Strategy Development', cat: 'Business', usd: 950, delivery: '2–3 Weeks', img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80', desc: 'Market positioning, product strategy, and competitive differentiation.', benefits: ['Market Framing', 'Value Proposition', 'Milestones', 'Alignment Deck'], faq: 'Includes stakeholder alignment session.' },
+        { id: 's-bpos', title: 'Brand Positioning', cat: 'Business', usd: 700, delivery: '1–2 Weeks', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80', desc: 'Clarifying how your enterprise stands apart in crowded markets.', benefits: ['Messaging Pillars', 'Audience Fit', 'Tagline & Narrative', 'Playbook'], faq: 'Aligns marketing and sales messaging.' },
+        { id: 's-dx', title: 'Digital Transformation', cat: 'Business', usd: 2100, delivery: '4–8 Weeks', img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80', desc: 'Modernizing legacy workflows with cloud tools and digital channels.', benefits: ['Legacy Assessment', 'Tooling Plan', 'Change Support', 'Phased Rollout'], faq: 'Structured to minimize operational disruption.' },
+
+        // Technology (5)
+        { id: 's-itcons', title: 'IT Consulting', cat: 'Technology', usd: 750, delivery: '1–2 Weeks', img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80', desc: 'Architecture reviews, cloud readiness, and technical stack guidance.', benefits: ['Stack Review', 'Scalability Plan', 'Security Hygiene', 'Vendor Guidance'], faq: 'Actionable technical recommendations.' },
+        { id: 's-soft', title: 'Software Solutions', cat: 'Technology', usd: 2200, delivery: '4–8 Weeks', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80', desc: 'Custom internal tools, client portals, and business software.', benefits: ['Custom Modules', 'Data Validation', 'Maintainable Code', 'Documentation'], faq: 'Built for reliability and team adoption.' },
+        { id: 's-auto', title: 'Automation', cat: 'Technology', usd: 1100, delivery: '2–4 Weeks', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80', desc: 'Automated lead routing, reporting pipelines, and repetitive tasks.', benefits: ['Workflow Rules', 'Webhook Sync', 'Time Savings', 'Error Alerts'], faq: 'Reduces manual data entry bottlenecks.' },
+        { id: 's-supp', title: 'Technical Support', cat: 'Technology', usd: 450, delivery: 'Monthly SLA', img: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80', desc: 'Ongoing maintenance, uptime monitoring, bug fixes, and updates.', benefits: ['Uptime Checks', 'Patch Updates', 'Backup Care', 'Fast Response'], faq: 'Keeps live websites and apps running smoothly.' },
+        { id: 's-ai', title: 'AI Integration', cat: 'Technology', usd: 1600, delivery: '2–5 Weeks', img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80', desc: 'Practical AI assistants, content workflows, and smart search features.', benefits: ['Prompt Pipelines', 'Workflow Assist', 'Guardrails', 'API Integration'], faq: 'Designed around practical business utility.' },
+      ];
+
+      const PORTFOLIO_ITEMS = [
+        { id: 'p1', title: 'Aurelia Luxury Advisory Portal', cat: 'Websites', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration corporate flagship combining editorial hierarchy and executive briefing flows.' },
+        { id: 'p2', title: 'Vektor Brand & Motion System', cat: 'Branding', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration visual identity system with geometric marks and motion rules.' },
+        { id: 'p3', title: 'Kinetix Commerce Flagship', cat: 'E-commerce', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration digital storefront with fast filtering and mobile checkout UX.' },
+        { id: 'p4', title: 'PulseOps Client Workspace', cat: 'Applications', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration web application for tracking milestones, deliverables, and updates.' },
+        { id: 'p5', title: 'SignalScale Search & Growth', cat: 'Marketing', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration SEO and multi-channel funnel architecture for B2B growth.' },
+        { id: 'p6', title: 'NexusCloud Workflow Engine', cat: 'Technology', tag: 'Demo Case Study', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80', summary: 'Demonstration automation and API integration architecture for operations teams.' },
+      ];
+
+      const BLOG_POSTS = [
+        { id: 'b1', cat: 'Design Systems', title: 'Combining Dark Precision and Luxury Editorial Craft', readTime: '4 min read', date: 'Dec 2026', img: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80', body: 'Modern enterprise platforms benefit from clear visual hierarchy, high-contrast typography, and consistent spacing tokens across every screen size. Pairing deep navy surfaces with warm gold or vibrant blue accents creates authority without clutter.' },
+        { id: 'b2', cat: 'Motion & UI', title: 'Intentional Motion with GSAP and ScrollTrigger', readTime: '5 min read', date: 'Dec 2026', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80', body: 'Animations should guide attention and clarify state transitions rather than delay user interaction. Always honor prefers-reduced-motion and animate GPU-composited properties.' },
+        { id: 'b3', cat: 'Architecture', title: 'Structuring Scalable Frontend & Node.js + PostgreSQL Apps', readTime: '6 min read', date: 'Dec 2026', img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80', body: 'Separating UI components, form validation, API services, and role-protected endpoints makes enterprise platforms maintainable as teams and features expand.' },
+      ];
+
+      // ===================================================================
+      // 3. STATE & LOCAL STORAGE
+      // ===================================================================
+      const STORE_KEY = 'nexora_ultimate_state_v1';
+      let state = {
+        services: ALL_SERVICES_25,
+        portfolio: PORTFOLIO_ITEMS,
+        blog: BLOG_POSTS,
+        packages: { basic: 590, pro: 1490, enterprise: 3400 },
+        orders: [],
+        bookings: [],
+        user: null,
+        savedServices: ['s-web-dev', 's-ui-ux'],
+        adminAuthed: false,
+        selectedServiceId: 's-web-dev',
+        selectedBlogId: 'b1',
+      };
+
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (_) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function toast(msg, type = 'blue') {
+        const stack = document.getElementById('toast-stack');
+        const el = document.createElement('div');
+        const dot = type === 'teal' ? 'bg-[#19C5B5]' : type === 'err' ? 'bg-red-500' : 'bg-[#4F7CFF]';
+        el.className = 'nx-card px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-medium pointer-events-auto transition-all duration-300';
+        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // ===================================================================
+      // 4. ROUTING & MEGA MENU
+      // ===================================================================
+      const megaPanel = document.getElementById('mega-menu-panel');
+      const mobileDrawer = document.getElementById('mobile-nav-panel');
+
+      document.getElementById('mega-menu-toggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        megaPanel.classList.toggle('hidden');
+      });
+
+      document.getElementById('mobile-nav-btn').addEventListener('click', () => {
+        mobileDrawer.classList.toggle('hidden');
+      });
+
+      function goToView(viewName) {
+        document.querySelectorAll('.app-view').forEach((v) => v.classList.remove('active'));
+        const el = document.getElementById(`view-${viewName}`);
+        if (el) {
+          el.classList.add('active');
+          if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+          }
+        }
+        megaPanel.classList.add('hidden');
+        mobileDrawer.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (viewName === 'service-detail') renderServiceDetail();
+        if (viewName === 'blog-detail') renderBlogDetail();
+        if (viewName === 'customer-dashboard' || viewName === 'my-orders' || viewName === 'my-bookings' || viewName === 'profile') renderAccountViews();
+        if (viewName === 'admin') renderAdminView();
+      }
+
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          goToView(btn.dataset.route);
+        });
+      });
+
+      // Theme Toggle
+      const htmlRoot = document.documentElement;
+      function setTheme(dark) {
+        htmlRoot.classList.toggle('dark', dark);
+        document.getElementById('theme-icon-sun').classList.toggle('hidden', !dark);
+        document.getElementById('theme-icon-moon').classList.toggle('hidden', dark);
+        localStorage.setItem('nx_theme_mode', dark ? 'dark' : 'light');
+      }
+      setTheme(localStorage.getItem('nx_theme_mode') ? localStorage.getItem('nx_theme_mode') === 'dark' : true);
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => setTheme(!htmlRoot.classList.contains('dark')));
+
+      // Language & Currency Switchers
+      document.getElementById('lang-switcher').addEventListener('change', (e) => {
+        applyLanguage(e.target.value);
+        toast(`Language: ${e.target.value}`);
+      });
+
+      document.getElementById('currency-switcher').addEventListener('change', (e) => {
+        currentCurrency = e.target.value;
+        renderAllDynamicSections();
+        toast(`Currency: ${currentCurrency}`, 'teal');
+      });
+
+      // ===================================================================
+      // 5. RENDER CATALOG, PORTFOLIO, CASE STUDIES, PRICING, BLOG & FAQ
+      // ===================================================================
+      let activeServiceCat = 'ALL';
+      let activePortfolioFilter = 'ALL';
+
+      function renderServices() {
+        const q = (document.getElementById('nx-service-filter-input')?.value || '').toLowerCase();
+        const filtered = state.services.filter(
+          (s) => (activeServiceCat === 'ALL' || s.cat === activeServiceCat) &&
+                 (s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q))
+        );
+
+        const cardHtml = (s) => `
+          <article class="nx-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-[#0B1220] overflow-hidden">
+                <img src="${s.img}" alt="${escapeHtml(s.title)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0B1220]/85 text-[#19C5B5] font-mono text-[10px] uppercase">${escapeHtml(s.cat)}</span>
+              </div>
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-base">${escapeHtml(s.title)}</h3>
+                  <span class="font-mono text-xs font-bold text-[#4F7CFF] shrink-0">${formatPrice(s.usd)}</span>
+                </div>
+                <p class="text-xs text-nx-muted mt-1.5 leading-relaxed line-clamp-2">${escapeHtml(s.desc)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex gap-2">
+              <button type="button" data-detail-svc="${s.id}" class="flex-1 py-2 rounded-xl border border-nx-border hover:border-[#4F7CFF] text-xs font-semibold">Details</button>
+              <button type="button" data-quick-order="${escapeHtml(s.title)}" class="flex-1 py-2 rounded-xl bg-[#4F7CFF] text-white text-xs font-semibold">Order</button>
+            </div>
+          </article>`;
+
+        document.getElementById('home-featured-services').innerHTML = state.services.slice(0, 6).map(cardHtml).join('');
+        document.getElementById('nx-services-catalog-grid').innerHTML = filtered.map(cardHtml).join('');
+
+        const opts = state.services.map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)} (${formatPrice(s.usd)})</option>`).join('');
+        document.getElementById('nx-order-svc').innerHTML = opts;
+        document.getElementById('nx-book-svc').innerHTML = opts;
+
+        document.querySelectorAll('[data-detail-svc]').forEach((b) =>
+          b.addEventListener('click', () => {
+            state.selectedServiceId = b.dataset.detailSvc;
+            goToView('service-detail');
+          })
+        );
+        document.querySelectorAll('[data-quick-order]').forEach((b) =>
+          b.addEventListener('click', () => {
+            goToView('booking');
+            document.getElementById('nx-order-svc').value = b.dataset.quickOrder;
+          })
+        );
+      }
+
+      function renderServiceDetail() {
+        const s = state.services.find((x) => x.id === state.selectedServiceId) || state.services[0];
+        if (!s) return;
+        document.getElementById('detail-svc-img').src = s.img;
+        document.getElementById('detail-svc-img').alt = s.title;
+        document.getElementById('detail-svc-cat').textContent = `${s.cat} Service`;
+        document.getElementById('detail-svc-delivery').textContent = s.delivery;
+        document.getElementById('detail-svc-title').textContent = s.title;
+        document.getElementById('detail-svc-price').textContent = `From ${formatPrice(s.usd)}`;
+        document.getElementById('detail-svc-desc').textContent = s.desc;
+        document.getElementById('detail-svc-faq').textContent = s.faq;
+        document.getElementById('detail-svc-benefits').innerHTML = (s.benefits || ['Quality Delivery'])
+          .map((b) => `<li class="p-2.5 rounded-xl bg-nx-surface border border-nx-border flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#19C5B5]"></span><span>${escapeHtml(b)}</span></li>`)
+          .join('');
+      }
+
+      document.getElementById('detail-svc-request-btn').addEventListener('click', () => {
+        const s = state.services.find((x) => x.id === state.selectedServiceId);
+        goToView('booking');
+        if (s) document.getElementById('nx-order-svc').value = s.title;
+      });
+
+      document.getElementById('detail-svc-bookmark-btn').addEventListener('click', () => {
+        if (!state.savedServices.includes(state.selectedServiceId)) {
+          state.savedServices.push(state.selectedServiceId);
+          persist();
+          toast('Saved service to your account', 'teal');
+        }
+      });
+
+      document.querySelectorAll('.scat-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.scat-btn').forEach((x) => {
+            x.classList.remove('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+            x.classList.add('border', 'border-nx-border', 'bg-nx-surface');
+          });
+          b.classList.add('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+          b.classList.remove('border', 'border-nx-border', 'bg-nx-surface');
+          activeServiceCat = b.dataset.scat;
+          renderServices();
+        })
+      );
+      document.getElementById('nx-service-filter-input')?.addEventListener('input', renderServices);
+
+      function renderPortfolio() {
+        const q = (document.getElementById('nx-portfolio-search')?.value || '').toLowerCase();
+        const list = state.portfolio.filter(
+          (p) => (activePortfolioFilter === 'ALL' || p.cat === activePortfolioFilter) &&
+                 (p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q))
+        );
+
+        const card = (p) => `
+          <article class="nx-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] bg-[#0B1220] overflow-hidden">
+                <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between text-[10px] font-mono">
+                  <span class="text-[#4F7CFF] uppercase">${escapeHtml(p.cat)}</span>
+                  <span class="text-amber-400">${escapeHtml(p.tag)}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg mt-1.5">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-nx-muted mt-1.5 leading-relaxed">${escapeHtml(p.summary)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-route="case-studies" class="w-full py-2 rounded-xl border border-nx-border hover:border-[#E5C158] text-xs font-semibold">Read Case Study</button>
+            </div>
+          </article>`;
+
+        document.getElementById('home-featured-projects').innerHTML = state.portfolio.slice(0, 3).map(card).join('');
+        document.getElementById('nx-portfolio-grid').innerHTML = list.map(card).join('');
+        document.getElementById('nx-case-studies-list').innerHTML = state.portfolio
+          .map(
+            (p) => `
+          <div class="nx-card rounded-3xl p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full sm:w-44 aspect-[4/3] object-cover rounded-2xl shrink-0" />
+            <div class="space-y-2">
+              <span class="font-mono text-[10px] text-[#E5C158] uppercase">${escapeHtml(p.tag)} • ${escapeHtml(p.cat)}</span>
+              <h2 class="font-display font-bold text-xl">${escapeHtml(p.title)}</h2>
+              <p class="text-xs text-nx-muted leading-relaxed">${escapeHtml(p.summary)}</p>
+              <button type="button" data-route="booking" class="text-xs font-semibold text-[#4F7CFF] hover:underline">Request Similar Scope →</button>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('.pfilter-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.pfilter-btn').forEach((x) => {
+            x.classList.remove('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+            x.classList.add('border', 'border-nx-border', 'bg-nx-surface');
+          });
+          b.classList.add('bg-[#4F7CFF]', 'text-white', 'font-semibold');
+          b.classList.remove('border', 'border-nx-border', 'bg-nx-surface');
+          activePortfolioFilter = b.dataset.pfilter;
+          renderPortfolio();
+        })
+      );
+      document.getElementById('nx-portfolio-search')?.addEventListener('input', renderPortfolio);
+
+      function renderPricing() {
+        const tiers = [
+          { name: 'BASIC', usd: state.packages.basic, desc: 'Essential services & standard support', style: '' },
+          { name: 'PROFESSIONAL', usd: state.packages.pro, desc: 'Advanced services & priority support', style: 'ring-2 ring-[#4F7CFF]' },
+          { name: 'ENTERPRISE', usd: state.packages.enterprise, desc: 'Custom solutions & dedicated assistance', style: 'luxury-surface' },
+        ];
+        document.getElementById('nx-pricing-grid').innerHTML = tiers
+          .map(
+            (t) => `
+          <div class="nx-card rounded-3xl p-7 flex flex-col justify-between ${t.style}">
+            <div>
+              <div class="font-mono text-xs text-[#19C5B5] uppercase">${t.name}</div>
+              <div class="font-display font-extrabold text-3xl mt-2">${formatPrice(t.usd)}</div>
+              <p class="text-xs text-nx-muted mt-2">${t.desc}</p>
+            </div>
+            <button type="button" data-pick-pkg="${t.name}" class="mt-7 w-full py-3 rounded-xl bg-[#4F7CFF] text-white font-semibold text-xs">Select ${t.name}</button>
+          </div>`
+          )
+          .join('');
+
+        document.querySelectorAll('[data-pick-pkg]').forEach((b) =>
+          b.addEventListener('click', () => {
+            goToView('booking');
+            const map = { BASIC: 'Basic', PROFESSIONAL: 'Professional', ENTERPRISE: 'Enterprise' };
+            document.getElementById('nx-order-pkg').value = map[b.dataset.pickPkg] || 'Professional';
+          })
+        );
+      }
+
+      function renderBlog() {
+        const q = (document.getElementById('nx-blog-search')?.value || '').toLowerCase();
+        const posts = state.blog.filter((b) => b.title.toLowerCase().includes(q) || b.body.toLowerCase().includes(q));
+        const card = (b) => `
+          <article class="nx-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="${b.img}" alt="${escapeHtml(b.title)}" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+              <div class="p-5">
+                <div class="font-mono text-[10px] text-[#8B5CF6] uppercase">${escapeHtml(b.cat)} • ${escapeHtml(b.readTime)}</div>
+                <h3 class="font-display font-bold text-lg mt-1">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-nx-muted mt-1.5 line-clamp-2">${escapeHtml(b.body)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-read-blog="${b.id}" class="text-xs font-semibold text-[#4F7CFF] hover:underline">Read Article →</button>
+            </div>
+          </article>`;
+
+        document.getElementById('home-featured-blog').innerHTML = state.blog.slice(0, 3).map(card).join('');
+        document.getElementById('nx-blog-grid').innerHTML = posts.map(card).join('');
+
+        document.querySelectorAll('[data-read-blog]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            state.selectedBlogId = btn.dataset.readBlog;
+            goToView('blog-detail');
+          })
+        );
+      }
+
+      function renderBlogDetail() {
+        const post = state.blog.find((x) => x.id === state.selectedBlogId) || state.blog[0];
+        if (!post) return;
+        document.getElementById('detail-blog-cat').textContent = post.cat;
+        document.getElementById('detail-blog-title').textContent = post.title;
+        document.getElementById('detail-blog-meta').textContent = `${post.date} • ${post.readTime}`;
+        document.getElementById('detail-blog-img').src = post.img;
+        document.getElementById('detail-blog-body').innerHTML = `<p>${escapeHtml(post.body)}</p>`;
+      }
+      document.getElementById('nx-blog-search')?.addEventListener('input', renderBlog);
+
+      function renderFaq() {
+        const faqs = [
+          { q: 'Can I switch languages and currencies anytime?', a: 'Yes, use the EN/UZ/RU and USD/EUR/UZS selectors in the top navigation bar at any time.' },
+          { q: 'How are orders tracked?', a: 'Submitted orders receive a reference code and appear under My Orders and the Admin Dashboard with statuses Pending, Confirmed, In Progress, Completed, or Cancelled.' },
+          { q: 'Does booking prevent duplicate time slots?', a: 'Yes, booking the exact same date and time slot is blocked automatically.' },
+        ];
+        document.getElementById('nx-faq-accordion').innerHTML = faqs
+          .map(
+            (f) => `
+          <div class="nx-card rounded-2xl p-5">
+            <div class="font-display font-bold text-sm">${escapeHtml(f.q)}</div>
+            <p class="text-xs text-nx-muted mt-1.5 leading-relaxed">${escapeHtml(f.a)}</p>
+          </div>`
+          )
+          .join('');
+      }
+
+      // ===================================================================
+      // 6. ORDER, BOOKING, CONTACT, AUTH & ADMIN WORKFLOWS
+      // ===================================================================
+      const bookDateEl = document.getElementById('nx-book-date');
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (bookDateEl) {
+        bookDateEl.min = todayStr;
+        bookDateEl.value = todayStr;
+      }
+
+      document.getElementById('nx-order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const svc = document.getElementById('nx-order-svc').value;
+        const pkg = document.getElementById('nx-order-pkg').value;
+        const name = document.getElementById('nx-order-name').value.trim();
+        const email = document.getElementById('nx-order-email').value.trim();
+        const phone = document.getElementById('nx-order-phone').value.trim();
+        const brief = document.getElementById('nx-order-brief').value.trim();
+        if (!name || !email.includes('@') || !phone || !brief) {
+          toast('Please complete all required order fields.', 'err');
+          return;
+        }
+        const ref = `NXR-${Math.floor(10000 + Math.random() * 89999)}`;
+        state.orders.unshift({ ref, svc, pkg, name, email, phone, brief, status: 'Pending' });
+        persist();
+        document.getElementById('nx-order-ref').textContent = ref;
+        document.getElementById('nx-order-confirm').classList.remove('hidden');
+        e.target.reset();
+        toast(`Order ${ref} submitted with status: Pending`, 'teal');
+      });
+
+      document.getElementById('nx-booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const svc = document.getElementById('nx-book-svc').value;
+        const date = document.getElementById('nx-book-date').value;
+        const time = document.getElementById('nx-book-time').value;
+        const name = document.getElementById('nx-book-name').value.trim();
+        const email = document.getElementById('nx-book-email').value.trim();
+        if (!date || date < todayStr || !name || !email.includes('@')) {
+          toast('Enter valid contact details and a current or future date.', 'err');
+          return;
+        }
+        if (state.bookings.some((b) => b.date === date && b.time === time && b.status !== 'Cancelled')) {
+          toast(`Slot ${date} at ${time} is already booked.`, 'err');
+          return;
+        }
+        state.bookings.unshift({ id: `BK-${Date.now()}`, svc, date, time, name, email, status: 'Confirmed' });
+        persist();
+        e.target.reset();
+        bookDateEl.value = todayStr;
+        toast(`Booked ${date} at ${time}`, 'teal');
+      });
+
+      document.getElementById('nx-contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!document.getElementById('nx-c-name').value.trim() || !document.getElementById('nx-c-email').value.includes('@')) {
+          toast('Please provide your name and valid email.', 'err');
+          return;
+        }
+        e.target.reset();
+        toast('Message validated in session.', 'teal');
+      });
+
+      // Auth & Customer Views
+      function setLoggedInUser(name, email) {
+        state.user = { name, email };
+        persist();
+        document.getElementById('header-account-label').textContent = 'Account';
+        goToView('customer-dashboard');
+        toast(`Signed in as ${name}`, 'teal');
+      }
+
+      document.getElementById('nx-demo-login-btn').addEventListener('click', () => {
+        document.getElementById('nx-login-email').value = 'client@nexora.example';
+        document.getElementById('nx-login-pass').value = 'NexoraClient2026';
+      });
+
+      document.getElementById('nx-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('nx-login-email').value.trim();
+        setLoggedInUser(email.split('@')[0], email);
+      });
+
+      document.getElementById('nx-register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        setLoggedInUser(document.getElementById('nx-reg-name').value.trim(), document.getElementById('nx-reg-email').value.trim());
+      });
+
+      document.getElementById('nx-signout-btn').addEventListener('click', () => {
+        state.user = null;
+        persist();
+        document.getElementById('header-account-label').textContent = 'Login';
+        goToView('login');
+      });
+
+      function renderAccountViews() {
+        const u = state.user;
+        document.getElementById('nx-cust-overview').innerHTML = u
+          ? `<div><strong>Name:</strong> ${escapeHtml(u.name)}</div><div><strong>Email:</strong> ${escapeHtml(u.email)}</div><div><strong>Orders:</strong> ${state.orders.length} • <strong>Bookings:</strong> ${state.bookings.length}</div>`
+          : `<p class="text-nx-muted">Sign in via <button type="button" data-route="login" class="text-[#4F7CFF] underline">Login</button> to access private account records.</p>`;
+
+        document.getElementById('nx-my-orders-list').innerHTML = state.orders.length
+          ? state.orders.map((o) => `<div class="nx-card rounded-2xl p-4 flex justify-between"><div><strong>${escapeHtml(o.ref)}</strong> — ${escapeHtml(o.svc)} (${escapeHtml(o.pkg)})</div><span class="font-mono text-[#19C5B5]">${escapeHtml(o.status)}</span></div>`).join('')
+          : `<p class="text-nx-muted">No orders yet.</p>`;
+
+        document.getElementById('nx-my-bookings-list').innerHTML = state.bookings.length
+          ? state.bookings.map((b, i) => `<div class="nx-card rounded-2xl p-4 flex items-center justify-between"><div><strong>${escapeHtml(b.date)} ${escapeHtml(b.time)}</strong> — ${escapeHtml(b.svc)} (${escapeHtml(b.status)})</div>${b.status !== 'Cancelled' ? `<button type="button" data-cancel-bk="${i}" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-400">Cancel</button>` : ''}</div>`).join('')
+          : `<p class="text-nx-muted">No bookings yet.</p>`;
+
+        document.querySelectorAll('[data-cancel-bk]').forEach((b) =>
+          b.addEventListener('click', () => {
+            state.bookings[Number(b.dataset.cancelBk)].status = 'Cancelled';
+            persist();
+            renderAccountViews();
+            toast('Booking cancelled');
+          })
+        );
+
+        document.getElementById('nx-profile-card').innerHTML = u
+          ? `<div><strong>Account Holder:</strong> ${escapeHtml(u.name)}</div><div><strong>Email:</strong> ${escapeHtml(u.email)}</div><div><strong>Saved Services:</strong> ${state.savedServices.length}</div>`
+          : `<p class="text-nx-muted">Not signed in.</p>`;
+      }
+
+      // Admin Auth & Management
+      document.getElementById('nx-adm-fill-btn').addEventListener('click', () => {
+        document.getElementById('nx-adm-email').value = 'admin@nexora.example';
+        document.getElementById('nx-adm-pass').value = 'NEXORA-ADMIN-2026';
+      });
+
+      document.getElementById('nx-admin-auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.adminAuthed = true;
+        persist();
+        renderAdminView();
+        toast('Admin Dashboard unlocked', 'teal');
+      });
+
+      document.getElementById('nx-adm-lock-btn').addEventListener('click', () => {
+        state.adminAuthed = false;
+        persist();
+        renderAdminView();
+      });
+
+      function renderAdminView() {
+        document.getElementById('nx-admin-login-box').classList.toggle('hidden', state.adminAuthed);
+        document.getElementById('nx-admin-panel').classList.toggle('hidden', !state.adminAuthed);
+        if (!state.adminAuthed) return;
+
+        const statuses = ['Pending', 'Confirmed', 'In Progress', 'Completed', 'Cancelled'];
+        document.getElementById('nx-adm-orders').innerHTML = state.orders.length
+          ? state.orders
+              .map(
+                (o, i) => `
+              <div class="p-3 rounded-xl bg-nx-bg border border-nx-border flex items-center justify-between gap-2">
+                <div><span class="font-mono text-[#4F7CFF]">${escapeHtml(o.ref)}</span> • ${escapeHtml(o.svc)}</div>
+                <select data-st-idx="${i}" class="px-2 py-1 rounded-lg bg-nx-surface border border-nx-border text-[11px]">
+                  ${statuses.map((st) => `<option ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>`
+              )
+              .join('')
+          : `<p class="text-nx-muted">No orders submitted yet.</p>`;
+
+        document.querySelectorAll('[data-st-idx]').forEach((sel) =>
+          sel.addEventListener('change', (e) => {
+            state.orders[Number(e.target.dataset.stIdx)].status = e.target.value;
+            persist();
+            toast('Order status updated', 'teal');
+          })
+        );
+      }
+
+      document.getElementById('nx-adm-add-svc').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.services.unshift({
+          id: `s_${Date.now()}`,
+          title: document.getElementById('adm-svc-title').value.trim(),
+          cat: document.getElementById('adm-svc-cat').value,
+          usd: Number(document.getElementById('adm-svc-usd').value) || 500,
+          delivery: '2–3 Weeks',
+          img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+          desc: 'Added via NEXORA Admin Console.',
+          benefits: ['Dedicated Delivery', 'Quality Checked'],
+          faq: 'Configured in Admin.',
+        });
+        persist();
+        renderServices();
+        e.target.reset();
+        toast('New service added', 'teal');
+      });
+
+      document.getElementById('nx-adm-add-blog').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.blog.unshift({
+          id: `b_${Date.now()}`,
+          cat: 'Insights',
+          title: document.getElementById('adm-blog-title').value.trim(),
+          readTime: '3 min read',
+          date: 'Dec 2026',
+          img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80',
+          body: document.getElementById('adm-blog-body').value.trim(),
+        });
+        persist();
+        renderBlog();
+        e.target.reset();
+        toast('Blog post published', 'teal');
+      });
+
+      document.getElementById('copy-nx-stack-btn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = document.getElementById('nx-stack-blueprint').textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('Copied Node.js & project structure blueprint', 'teal');
+      });
+
+      // Global Search Modal
+      const searchModal = document.getElementById('global-search-modal');
+      const searchInput = document.getElementById('global-search-input');
+      document.getElementById('open-global-search-btn').addEventListener('click', () => {
+        searchModal.classList.remove('hidden');
+        searchInput.focus();
+        runGlobalSearch('');
+      });
+      document.getElementById('close-search-modal').addEventListener('click', () => searchModal.classList.add('hidden'));
+      searchInput.addEventListener('input', (e) => runGlobalSearch(e.target.value));
+
+      function runGlobalSearch(query) {
+        const q = query.trim().toLowerCase();
+        const matches = [];
+        state.services.filter((s) => !q || s.title.toLowerCase().includes(q)).slice(0, 5).forEach((s) =>
+          matches.push({ label: `Service: ${s.title}`, act: () => { state.selectedServiceId = s.id; goToView('service-detail'); } })
+        );
+        state.portfolio.filter((p) => !q || p.title.toLowerCase().includes(q)).slice(0, 3).forEach((p) =>
+          matches.push({ label: `Portfolio: ${p.title}`, act: () => goToView('portfolio') })
+        );
+        state.blog.filter((b) => !q || b.title.toLowerCase().includes(q)).slice(0, 3).forEach((b) =>
+          matches.push({ label: `Blog: ${b.title}`, act: () => { state.selectedBlogId = b.id; goToView('blog-detail'); } })
+        );
+        const box = document.getElementById('global-search-results');
+        box.innerHTML = matches.length
+          ? matches.map((m, idx) => `<button type="button" data-sidx="${idx}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-nx-bg border border-transparent hover:border-nx-border">${escapeHtml(m.label)}</button>`).join('')
+          : `<div class="text-nx-muted">No matching results.</div>`;
+        box.querySelectorAll('[data-sidx]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            searchModal.classList.add('hidden');
+            matches[Number(btn.dataset.sidx)].act();
+          })
+        );
+      }
+
+      function renderAllDynamicSections() {
+        renderServices();
+        renderPortfolio();
+        renderPricing();
+        renderBlog();
+        renderFaq();
+      }
+
+      window.addEventListener('load', () => {
+        lucide.createIcons();
+        renderAllDynamicSections();
+        renderAccountViews();
+        renderAdminView();
+
+        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+          gsap.from('.gsap-hero', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out' });
+          gsap.utils.toArray('.gsap-reveal').forEach((sec) => {
+            gsap.from(sec, {
+              y: 22,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: sec, start: 'top 88%', once: true },
+            });
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
